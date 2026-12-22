@@ -22,4 +22,10 @@ export const error_handler = (error,req,res,next) =>{
     if (error.message === "content exceded limit") {
         return res.status(422).json({message:"content should be less then 1000"})
     }
+    if(error.message === "error from db"){
+        return res.status(500).json({message:"server issue"})
+    }
+    if (error.message === "id doesn't exist") {
+        return res.status(400).json({message:"provide id"})
+    }
 }
