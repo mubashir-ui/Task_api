@@ -23,7 +23,7 @@ export const createTask = async (req,res) => {
 
 export const findTask = async (req,res) => {
     try {
-       const find =  await Note.find(req.params.id)
+       const find =  await Note.findById({_id:req.params.id}).select("-createdAt -updatedAt -__v")
        return res.status(200).json(find)
     } catch (error) {
         console.log("error from findTask controller:",error);
