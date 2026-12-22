@@ -15,13 +15,25 @@ export const validation = (req,res,next) => {
         throw new Error("invalid content")
     }
 
-    if (title.length >= 50) {
+    if (title.length >= 100) {
         throw new Error("title exceded limit")
     }
     if (content.length >= 1000) {
         throw new Error("content exceded limit")
     }
-
+    req.title = title
+    req.content = content
     next()
 
+
 } 
+
+export const find_validation = (req,res,next) => {
+    const id = req?.params?.id
+    // console.log("reached");
+    
+    if (!id) {
+        throw new Error("id doesn't exist")
+    }
+    next()
+}
