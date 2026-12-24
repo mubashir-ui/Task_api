@@ -37,7 +37,7 @@ export const error_handler = (error, req, res, next) => {
     }
 ////////////////////////////////////////////////////
     if (error.message === "this task_id doesn't exist") {
-        return res.status(404).json("task doesn't exist")
+        return res.status(404).json({message:"task doesn't exist"})
     }
 ////////////////////////////////////////////////////
     if (error.message === "non field sent for update") {

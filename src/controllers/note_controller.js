@@ -10,10 +10,15 @@ export const createTask = async (req, res) => {
         const create = await Note.create({
             title: title,
             content: content
-        }).select("-updatedAt -__v")
+        })
+        const result = {
+            title : create.title,
+            content : create.content,
+            created_at : create.createdAt
+        }
         return res.status(201).json({
             message: "successfully created",
-            create
+            result
         })
     } catch (error) {
         console.log("error from create note controller:", error);
@@ -25,7 +30,7 @@ export const createTask = async (req, res) => {
 // find by id task controller 
 export const findTask = async (req, res) => {
     try {
-        const find = await Note.findById({ _id: req.params.id }).select("-createdAt -updatedAt -__v")
+        const find = await Note.findById({ _id: req.params.id })
         return res.status(200).json(find)
     } catch (error) {
         console.log("error from findTask controller:", error);
@@ -36,7 +41,6 @@ export const findTask = async (req, res) => {
 // update  controller
 export const updateTask = async (req, res) => {
     let id = req.params.id
-
     try {
         const object = {
             title: req.body.title,
@@ -47,15 +51,23 @@ export const updateTask = async (req, res) => {
                 {
                     runValidators: true, // this validates the incoming data according to schema
                     new: true // returns new updated document instead of old
-                }).select("-createdAt -__v")
+                })
         if( result === null){
-            throw new Error("this task_id doesn't exist")
+            throw result
+        }
+        const returnObject = {
+            title : result.title,
+            content : result.content,
+            updated_at : result.updatedAt
         }
         return res.status(200).json({
             message: "updated succussfully",
-            result
+            returnObject
         })
     } catch (error) {
+        if (error === null ) {
+            throw new Error("this task_id doesn't exist")
+        }
         console.log("error from update note controller:", error);
         throw new Error("error from db")
     }
@@ -65,11 +77,17 @@ export const updateTask = async (req, res) => {
 export const deleteTaskById = async (req,res) => {
     let id = req.params.id
     try {
-        const result = await Note.findByIdAndDelete(id)     
-        // here why i deidn't make check for if id doesn't access because of least privelage
+        const result = await Note.findByIdAndDelete(id)    
+        if (result === null) {
+            throw result
+        } 
         return res.status(200).json({message:"deleted succussfully"})
     } catch (error) {
+        if (error === null) {
+            throw new Error("this task_id doesn't exist")
+        }
         console.log("error from delete note controller:", error);
         throw new Error("error from db")
     }
+
 }
