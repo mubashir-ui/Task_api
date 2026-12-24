@@ -1,6 +1,6 @@
 import {Router} from "express";
-import {validation,find_validation} from "../middlewares/validation_middleware.js";
-import {createTask,findTask} from "../controllers/note_controller.js"
+import {validation,id_validation,update_validation} from "../middlewares/validation_middleware.js";
+import {createTask,findTask,updateTask} from "../controllers/note_controller.js"
 
 const note = Router()
 const reached = (req,res,next) => {
@@ -11,6 +11,9 @@ const reached = (req,res,next) => {
 note.post("/create",validation,createTask)
 
 // find task route
-note.get("/find/:id",find_validation,findTask)
+note.get("/find/:id",id_validation,findTask)
+
+// update task route
+note.patch("/update/:id",update_validation,updateTask)
 
 export default note

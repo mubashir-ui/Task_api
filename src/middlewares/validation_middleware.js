@@ -1,24 +1,28 @@
-export const validation = (req,res,next) => {
-    const {title,content} = req?.body ?? {} // here if the req or body doesn't exist  means null or undefined it wil throw typo error
+import mongoose from "mongoose"
 
-    if (!title ) {
+export const validation = (req, res, next) => {
+    const { title, content } = req?.body ?? {} 
+
+    if (title === undefined) {
         throw new Error("title is missing")
     }
-    if (!content) {
+    if (content === undefined) {
         throw new Error("content is missing")
     }
 
-    if(typeof(title) !== "string"){
+    if (typeof (title) !== "string") {
         throw new Error("invalid title")
     }
-    if(typeof(content) !== "string"){
+    if (typeof (content) !== "string") {
         throw new Error("invalid content")
     }
-
-    if (title.length >= 100) {
+    if (title.trim() === "" || content.trim() === "") {
+        throw new Error("invalid field")
+    }
+    if (title.length > 100) {
         throw new Error("title exceded limit")
     }
-    if (content.length >= 1000) {
+    if (content.length > 1000) {
         throw new Error("content exceded limit")
     }
     req.title = title
@@ -26,14 +30,58 @@ export const validation = (req,res,next) => {
     next()
 
 
-} 
+}
 
-export const find_validation = (req,res,next) => {
+export const id_validation = (req, res, next) => {
     const id = req?.params?.id
-    // console.log("reached");
-    
+
+
     if (!id) {
         throw new Error("id doesn't exist")
+    }
+    if(!mongoose.isValidObjectId(id)){
+        throw new Error("invalid id")
+    }
+    next()
+}
+
+export const update_validation = (req, res, next) => {
+    const id = req?.params?.id
+
+
+    if (!id) {
+        throw new Error("id doesn't exist")
+    }
+
+    const { title, content } = req?.body ?? {}
+
+    if (title === undefined && content === undefined) {
+        throw new Error("non field sent for update")
+    }
+    if (title !== undefined) {
+  
+        if (typeof (title) !== "string") {
+            throw new Error("invalid title")
+        }
+        if (title.trim() === "") {
+            throw new Error("invalid field")
+        }
+        if (title.length > 100) {
+            throw new Error("title exceded limit")
+        }
+    }
+
+    if (content !== undefined) {
+        if (typeof (content) !== "string") {
+            throw new Error("invalid content")
+        }
+                if (content.trim() === "") {
+            throw new Error("invalid field")
+        }
+        if (content.length > 1000) {
+            throw new Error("content exceded limit")
+        }
+
     }
     next()
 }
