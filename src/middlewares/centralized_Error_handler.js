@@ -56,4 +56,11 @@ export const error_handler = (error, req, res, next) => {
         return res.status(400).json({ message: "invalid field" })
     }
     ////////////////////////////////////////////////////
+    if (error.message === "invalid order") {
+        return res.status(400).json({message:"invalid request"})
+    }
+    ////////////////////////////////////////////////////
+    if (error.message === "invalid order" || error.message === "sort params are wrong") {
+        return res.status(400).json({message:"invalid request"})
+    }
 }

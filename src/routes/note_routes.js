@@ -1,5 +1,5 @@
 import {Router} from "express";
-import {validation,id_validation,update_validation} from "../middlewares/validation_middleware.js";
+import {validation,id_validation,update_validation,all_tasks_validation} from "../middlewares/validation_middleware.js";
 import {createTask,findTask,updateTask,deleteTaskById,findAllTask} from "../controllers/note_controller.js"
 
 const note = Router()
@@ -20,6 +20,6 @@ note.patch("/update/:id",update_validation,updateTask)
 note.delete("/delete/:id",id_validation,deleteTaskById)
 
 // find all tasks
-note.get("/find",findAllTask)
+note.get("/find",all_tasks_validation,findAllTask)
 
 export default note

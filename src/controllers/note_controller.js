@@ -97,16 +97,28 @@ export const deleteTaskById = async (req, res) => {
 export const findAllTask = async (req, res) => {
     let result;
     let filter = {}
+
     try {
+        let ordered;
+        if (req.query.order) {
+            if (req.query.order === "desc") {
+                ordered = -1
+            }
+            if (req.query.order === "asc") {
+                ordered = 1
+            }
+        }
+        const sorted = req.query.sort ?? "createdAt" // why i use quotaion marks on createdAt otherwise javascript will consider it vairable
+        const order = ordered ?? -1
         if (req.query.title) {
             filter.title = req.query.title
         }
 
-        result = await Note.find(filter).select("-createdAt -updatedAt -__v")
+        result = await Note.find(filter).select("-updatedAt -__v").sort({ [sorted]: order })
         return res.status(200).json(result)
 
     } catch (error) {
-        console.log("error from find all controller:",error);
+        console.log("error from find all controller:", error);
         throw new Error("error from db")
     }
 }

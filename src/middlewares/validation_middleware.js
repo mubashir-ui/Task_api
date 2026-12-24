@@ -1,7 +1,7 @@
 import mongoose from "mongoose"
 
 export const validation = (req, res, next) => {
-    const { title, content } = req?.body ?? {} 
+    const { title, content } = req?.body ?? {}
 
     if (title === undefined) {
         throw new Error("title is missing")
@@ -40,7 +40,7 @@ export const id_validation = (req, res, next) => {
         throw new Error("id doesn't exist")
     }
 
-    if(!mongoose.isValidObjectId(id)){
+    if (!mongoose.isValidObjectId(id)) {
         throw new Error("invalid id")
     }
     next()
@@ -60,7 +60,7 @@ export const update_validation = (req, res, next) => {
         throw new Error("non field sent for update")
     }
     if (title !== undefined) {
-  
+
         if (typeof (title) !== "string") {
             throw new Error("invalid title")
         }
@@ -76,7 +76,7 @@ export const update_validation = (req, res, next) => {
         if (typeof (content) !== "string") {
             throw new Error("invalid content")
         }
-                if (content.trim() === "") {
+        if (content.trim() === "") {
             throw new Error("invalid field")
         }
         if (content.length > 1000) {
@@ -84,5 +84,21 @@ export const update_validation = (req, res, next) => {
         }
 
     }
+    next()
+}
+
+export const all_tasks_validation = (req, res, next) => {
+    if (req.query.order) {
+        if (req.query.order !== "desc" && req.query.order !== "asc") {
+            throw new Error("invalid order")
+        }
+    }
+
+    if (req.query.sort) {
+        if (req.query.sort !== "createdAt" && req.query.sort !== "updatedAt") {            
+            throw new Error("sort params are wrong")
+        }
+    }
+
     next()
 }
