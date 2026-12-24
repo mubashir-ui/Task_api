@@ -1,6 +1,6 @@
 import Note from "../models/note_model.js"
 
-
+// create controller 
 export const createTask = async (req, res) => {
 
     const title = req.title
@@ -22,6 +22,7 @@ export const createTask = async (req, res) => {
     }
 }
 
+// find by id task controller 
 export const findTask = async (req, res) => {
     try {
         const find = await Note.findById({ _id: req.params.id }).select("-createdAt -updatedAt -__v")
@@ -32,6 +33,7 @@ export const findTask = async (req, res) => {
     }
 }
 
+// update  controller
 export const updateTask = async (req, res) => {
     let id = req.params.id
 
@@ -55,6 +57,19 @@ export const updateTask = async (req, res) => {
         })
     } catch (error) {
         console.log("error from update note controller:", error);
+        throw new Error("error from db")
+    }
+}
+
+// delete by id controller
+export const deleteTaskById = async (req,res) => {
+    let id = req.params.id
+    try {
+        const result = await Note.findByIdAndDelete(id)     
+        // here why i deidn't make check for if id doesn't access because of least privelage
+        return res.status(200).json({message:"deleted succussfully"})
+    } catch (error) {
+        console.log("error from delete note controller:", error);
         throw new Error("error from db")
     }
 }

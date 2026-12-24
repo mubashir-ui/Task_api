@@ -39,6 +39,7 @@ export const id_validation = (req, res, next) => {
     if (!id) {
         throw new Error("id doesn't exist")
     }
+
     if(!mongoose.isValidObjectId(id)){
         throw new Error("invalid id")
     }
