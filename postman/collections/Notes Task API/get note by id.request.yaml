@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Retrieves a single note using its MongoDB ObjectId.
+
+  **URL Parameter:**
+
+  - `id` — The unique MongoDB ObjectId of the note.
+      
+
+  **Success Response:**
+
+  - `200 OK`: Returns the requested note.
+      
+  - `400 Bad Request`: Invalid note ID.
+      
+  - `404 Not Found`: No note exists with the provided ID.
+url: http://localhost:5000/api/v1/note/find/6b2d1a9c72e196cb796b259c
+method: GET
+examples: .resources/get note by id.resources/examples
+order: 3000

@@ -1,0 +1,26 @@
+$kind: http-request
+url: http://localhost:5000/api/v1/note/find?title=javascript&sort=createdAt&order=asc&limit=1&page=1
+method: GET
+queryParams:
+  - key: title
+    value: javascript
+    disabled: false
+    description: ""
+  - key: sort
+    value: createdAt
+    disabled: false
+    description: ""
+  - key: order
+    value: asc
+    disabled: false
+    description: ""
+  - key: limit
+    value: "1"
+    disabled: false
+    description: ""
+  - key: page
+    value: "1"
+    disabled: false
+    description: ""
+examples: .resources/get all notes.resources/examples
+order: 2000

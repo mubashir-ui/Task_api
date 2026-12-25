@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Creates a new note.
+
+  **Request Body (JSON):**
+
+  - `title` (string, required): The title of the note.
+      
+  - `content` (string, required): The content of the note.
+      
+
+  **Success Response:**
+
+  - `201 Created`: Note created successfully.
+url: http://localhost:5000/api/v1/note/create
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\":\"Api documentation\",\r
+
+    \    \"content\":\"creating api documentation\"\r
+
+    }"
+examples: .resources/create note task.resources/examples
+order: 1000

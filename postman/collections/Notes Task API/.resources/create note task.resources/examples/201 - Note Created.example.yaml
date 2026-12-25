@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: http://localhost:5000/api/v1/note/create
+  method: POST
+  body:
+    type: json
+    content: "{\r
+
+      \    \"title\":\"Api documentation\",\r
+
+      \    \"content\":\"creating api documentation\"\r
+
+      }"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "152"
+    ETag: W/"98-XiMn6tklpvjUCCKmTBsDQVPBLdo"
+    Date: Fri, 25 Dec 2026 09:13:31 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "message": "successfully created",
+        "result": {
+          "title": "Api documentation",
+          "content": "creating api documentation",
+          "created_at": "2026-12-25T09:13:31.383Z"
+        }
+      }
+order: 1000

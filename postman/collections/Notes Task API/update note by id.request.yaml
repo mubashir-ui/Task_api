@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  Updates an existing note using its MongoDB ObjectId.
+
+  **URL Parameter:**
+
+  - `id` — The unique MongoDB ObjectId of the note.
+      
+
+  **Request Body (JSON):**
+
+  - `title` (string, optional): Updated note title.
+      
+  - `content` (string, optional): Updated note content.
+      
+
+  At least one field must be provided.
+
+  **Success Response:**
+
+  - `200 OK`: Note updated successfully.
+      
+  - `400 Bad Request`: Invalid ID or invalid input.
+      
+  - `404 Not Found`: Note does not exist.
+url: http://localhost:5000/api/v1/note/update/6b2d1a9c72e196cb796b259c
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"python\",\r
+
+    \    \"content\": \"ok i am testing python\"\r
+
+    }"
+examples: .resources/update note by id.resources/examples
+order: 4000

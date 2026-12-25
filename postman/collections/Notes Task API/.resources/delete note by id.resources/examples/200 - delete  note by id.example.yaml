@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: http://localhost:5000/api/v1/note/delete/6b2d1a9c72e196cb796b259c
+  method: DELETE
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "34"
+    ETag: W/"22-vn1xc0K/rBvwPKWd+e4+TaGFlNs"
+    Date: Fri, 25 Dec 2026 09:51:09 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "message": "deleted succussfully"
+      }
+order: 1000

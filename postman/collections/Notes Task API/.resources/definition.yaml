@@ -1,0 +1,5 @@
+$kind: collection
+description: |-
+  RestFul Notes API built with Node.js, Express.js, MongoDB, and Mongoose.
+
+  Supports creating, retrieving, updating, and deleting notes, along with filtering, sorting, and pagination.

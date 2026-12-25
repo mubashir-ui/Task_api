@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: http://localhost:5000/api/v1/note/find/6b2d1a9c72e196cb796b259c
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    X-Powered-By: Express
+    Content-Type: application/json; charset=utf-8
+    Content-Length: "180"
+    ETag: W/"b4-dsz7M5XdsQUMQfdl3Dew+nyuHoc"
+    Date: Fri, 25 Dec 2026 09:43:04 GMT
+    Connection: keep-alive
+    Keep-Alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "_id": "6b2d1a9c72e196cb796b259c",
+        "title": "javascript",
+        "content": "ok i am testing javascript",
+        "createdAt": "2026-12-24T13:14:04.720Z",
+        "updatedAt": "2026-12-24T13:20:06.122Z",
+        "__v": 0
+      }
+order: 1000

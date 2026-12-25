@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Deletes an existing note using its MongoDB ObjectId.
+
+  **URL Parameter:**
+
+  - `id` — The unique MongoDB ObjectId of the note.
+      
+
+  **Success Response:**
+
+  - `200 OK`: Note deleted successfully.
+      
+  - `400 Bad Request`: Invalid ID.
+      
+  - `404 Not Found`: task doesn't exist.
+url: http://localhost:5000/api/v1/note/delete/6b2d1a9c72e196cb796b259c
+method: DELETE
+examples: .resources/delete note by id.resources/examples
+order: 5000
