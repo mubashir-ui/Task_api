@@ -1,5 +1,6 @@
 import mongoose from "mongoose"
 
+// validator for create controller
 export const validation = (req, res, next) => {
     const { title, content } = req?.body ?? {}
 
@@ -32,6 +33,7 @@ export const validation = (req, res, next) => {
 
 }
 
+// validator for find by id controller
 export const id_validation = (req, res, next) => {
     const id = req?.params?.id
 
@@ -46,6 +48,7 @@ export const id_validation = (req, res, next) => {
     next()
 }
 
+// validator for update controller
 export const update_validation = (req, res, next) => {
     const id = req?.params?.id
 
@@ -87,6 +90,7 @@ export const update_validation = (req, res, next) => {
     next()
 }
 
+// validator for find all tasks controller
 export const all_tasks_validation = (req, res, next) => {
     if (req.query.order) {
         if (req.query.order !== "desc" && req.query.order !== "asc") {
@@ -97,6 +101,23 @@ export const all_tasks_validation = (req, res, next) => {
     if (req.query.sort) {
         if (req.query.sort !== "createdAt" && req.query.sort !== "updatedAt") {            
             throw new Error("sort params are wrong")
+        }
+    }
+    
+    if (req.query.page) {
+        if (req.query.page <= 0) {
+            throw new Error("invalid request")
+        }
+    }
+
+    if (req.query.limit) {
+        if (req.query.limit <= 0) {
+            throw new Error("invalid request")    
+            
+        }
+        if (req.query.limit >15) {
+              
+            throw new Error("invalid request")    
         }
     }
 
