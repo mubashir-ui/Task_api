@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 
-const dbConn =async () => {
-    const mongoURI = process.env.MONGO_URI
+const dbConn =async (mongoURI) => {
     await mongoose.connect(mongoURI )
     console.log("database connected successfully");
 }
