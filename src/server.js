@@ -6,7 +6,8 @@ try {
     const listenOn = process.env.PORT || 6000
 
     // connecting db
-    await dbConn()
+    const mongoURI = process.env.MONGO_URI
+    await dbConn(mongoURI)
 
     // listening on port
     app.listen(listenOn, () => {
