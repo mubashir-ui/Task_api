@@ -19,15 +19,15 @@ before(async () => {
         throw new Error("wrong test db connected")
     }
 })
-
+let bulkCreating;
 beforeEach(async () => {
     await Note.deleteMany({})
-    await Note.create([
-        { "title": "hello", "content": "hi how are you " },
-        { "title": "hello", "content": "hi how are you " },
-        { "title": "hello", "content": "hi how are you " },
-        { "title": "hello", "content": "hi how are you " }
-    ])
+    bulkCreating = await Note.create([
+        { "title": "hello1", "content": "hi how are you " },
+        { "title": "hello2", "content": "hi how are you " },
+        { "title": "hello3", "content": "hi how are you " },
+        { "title": "hello4", "content": "hi how are you " }
+    ])    
 })
 
 // creating test task
@@ -64,7 +64,17 @@ test("retrieving all tasks", async () => {
 
 })
 
+// retrieving test task by id
+test("retrieving test task by id",async () => {
+ 
+    const retriving = await supertest(app).get(`/api/v1/note/find/${bulkCreating[0]._id.toString()}`)
+    
+    assert.strictEqual(retriving.status,200)
+    assert.strictEqual(bulkCreating[0]._id.toString(),retriving.body._id)
+    assert.strictEqual(retriving.body.title, "hello1")
+    assert.strictEqual(retriving.body.content, "hi how are you ")
+})
 
-// afterEach(async () => await Note.deleteMany({})) clearing db after test testing
+afterEach(async () => await Note.deleteMany({})) // clearing db after test testing
 after(async () => await mongoose.disconnect()) // disconnecting test db
 
