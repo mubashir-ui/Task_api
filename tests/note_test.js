@@ -1,6 +1,6 @@
-import "dotenv/config" 
-import {test,before,after, beforeEach, afterEach} from "node:test"
-import  dbConn from "../src/config/db.js"
+import "dotenv/config"
+import { test, before, after, beforeEach, afterEach } from "node:test"
+import dbConn from "../src/config/db.js"
 import mongoose from "mongoose"
 import Note from "../src/models/note_model.js"
 import supertest from "supertest"
@@ -19,26 +19,52 @@ before(async () => {
         throw new Error("wrong test db connected")
     }
 })
-beforeEach(async () => await Note.deleteMany({})) // clearing db before test testing
 
-test("creating test Note task", async () => {
-
-    const result = await supertest(app).post("/api/v1/note/create").send({
-        "title":"creating note",
-        "content":"creating test note for check"
-    })
-    assert.strictEqual(result.status,201)
-    assert.strictEqual(result.body.message,"successfully created")
-    assert.strictEqual(result.body.result.title,"creating note")
-    assert.strictEqual(result.body.result.content,"creating test note for check")
-
-    // checking is really stored
-    const stored = await Note.findOne({"title":"creating note"})
-    assert.notStrictEqual(stored,null)
-    assert.strictEqual(stored.title,"creating note")
+beforeEach(async () => {
+    await Note.deleteMany({})
+    await Note.create([
+        { "title": "hello", "content": "hi how are you " },
+        { "title": "hello", "content": "hi how are you " },
+        { "title": "hello", "content": "hi how are you " },
+        { "title": "hello", "content": "hi how are you " }
+    ])
 })
 
-afterEach(async () => await Note.deleteMany({})) // clearing db after test testing
+// creating test task
+test("creating test Note task", async () => {
+    const result = await supertest(app).post("/api/v1/note/create").send({
+        "title": "creating note",
+        "content": "creating test note for check"
+    })
+    assert.strictEqual(result.status, 201)
+    assert.strictEqual(result.body.message, "successfully created")
+    assert.strictEqual(result.body.result.title, "creating note")
+    assert.strictEqual(result.body.result.content, "creating test note for check")
 
-after( async () => await mongoose.disconnect()) // disconnecting test db
+    // checking is really stored
+    const stored = await Note.findOne({ "title": "creating note" })
+    assert.notStrictEqual(stored, null)
+    assert.strictEqual(stored.title, "creating note")
+})
+
+
+// retrieving test all tasks
+test("retrieving all tasks", async () => {
+    const retrieving = await supertest(app).get("/api/v1/note/find")
+
+
+    assert.strictEqual(retrieving.status, 200)
+    assert.strictEqual(Array.isArray(retrieving.body), true)
+    assert.strictEqual(retrieving.body.length, 4)
+
+    const checkingEvery = retrieving.body.every((note) => note.title && note.content) // checks is it true or not 
+    
+    assert.strictEqual(checkingEvery,true)
+
+
+})
+
+
+// afterEach(async () => await Note.deleteMany({})) clearing db after test testing
+after(async () => await mongoose.disconnect()) // disconnecting test db
 
