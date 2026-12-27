@@ -23,10 +23,11 @@ let bulkCreating;
 beforeEach(async () => {
     await Note.deleteMany({})
     bulkCreating = await Note.create([
-        { "title": "hello1", "content": "hi how are you" },
-        { "title": "hello2", "content": "hi how are you" },
-        { "title": "hello3", "content": "hi how are you" },
-        { "title": "hello4", "content": "hi how are you" }
+        { "title": "hello1", "content": "hi how are you" }, //1
+        { "title": "hello2", "content": "hi how are you" }, //2
+        { "title": "hello3", "content": "hi how are you" }, //3
+        { "title": "hello4", "content": "hi how are you" }, //4
+        { "title": "hello1", "content": "hi how are you" }, //5
     ])
 })
 
@@ -55,7 +56,7 @@ test("retrieving all tasks", async () => {
 
     assert.strictEqual(retrieving.status, 200)
     assert.strictEqual(Array.isArray(retrieving.body), true)
-    assert.strictEqual(retrieving.body.length, 4)
+    assert.strictEqual(retrieving.body.length, 5)
 
     const checkingEvery = retrieving.body.every((note) => note.title && note.content) // checks is it true or not 
 
@@ -76,36 +77,36 @@ test("retrieving test task by id", async () => {
 })
 
 // updating  title task by id
-test("updating title in task by id",async () => {
+test("updating title in task by id", async () => {
     const update = await supertest(app).patch(`/api/v1/note/update/${bulkCreating[0]._id.toString()}`).send({
-        "title":"updated hello"
+        "title": "updated hello"
     })
-    
-    assert.strictEqual(update.status,200)
-    assert.strictEqual(update.body.message,"updated succussfully")
-    assert.strictEqual(update.body.returnObject.title,"updated hello")
-    assert.strictEqual(update.body.returnObject.content,"hi how are you")
+
+    assert.strictEqual(update.status, 200)
+    assert.strictEqual(update.body.message, "updated succussfully")
+    assert.strictEqual(update.body.returnObject.title, "updated hello")
+    assert.strictEqual(update.body.returnObject.content, "hi how are you")
 
     const stored = await Note.findById(bulkCreating[0]._id)
-    assert.notStrictEqual(stored,null)
-    assert.strictEqual(stored.title,"updated hello")
-    assert.strictEqual(stored.content,"hi how are you")
+    assert.notStrictEqual(stored, null)
+    assert.strictEqual(stored.title, "updated hello")
+    assert.strictEqual(stored.content, "hi how are you")
 })
 // updating  content task by id
-test("updating content in task by id",async () => {
+test("updating content in task by id", async () => {
     const update = await supertest(app).patch(`/api/v1/note/update/${bulkCreating[0]._id.toString()}`).send({
-        "content":"updated hi how are you"
+        "content": "updated hi how are you"
     })
-    
-    assert.strictEqual(update.status,200)
-    assert.strictEqual(update.body.message,"updated succussfully")
-    assert.strictEqual(update.body.returnObject.title,"hello1")
-    assert.strictEqual(update.body.returnObject.content,"updated hi how are you")
+
+    assert.strictEqual(update.status, 200)
+    assert.strictEqual(update.body.message, "updated succussfully")
+    assert.strictEqual(update.body.returnObject.title, "hello1")
+    assert.strictEqual(update.body.returnObject.content, "updated hi how are you")
 
     const stored = await Note.findById(bulkCreating[0]._id)
-    assert.notStrictEqual(stored,null)
-    assert.strictEqual(stored.title,"hello1")
-    assert.strictEqual(stored.content,"updated hi how are you")
+    assert.notStrictEqual(stored, null)
+    assert.strictEqual(stored.title, "hello1")
+    assert.strictEqual(stored.content, "updated hi how are you")
 
 })
 
@@ -113,13 +114,54 @@ test("updating content in task by id",async () => {
 test("deleting task by id", async () => {
     const deleting = await supertest(app).delete(`/api/v1/note/delete/${bulkCreating[0]._id}`)
 
-    assert.strictEqual(deleting.status,200)
-    assert.strictEqual(deleting.body.message,"deleted succussfully")
+    assert.strictEqual(deleting.status, 200)
+    assert.strictEqual(deleting.body.message, "deleted succussfully")
 
     const deleted = await Note.findById(bulkCreating[0]._id)
 
-    assert.strictEqual(deleted,null)
+    assert.strictEqual(deleted, null)
 
+})
+
+// filtering sorting pagination by title test tasks
+test("filtering, sorting and pagination of notes", async () => {
+
+    // Added a third matching note so pagination actually limits the results
+    await Note.create({
+        title: "hello1",
+        content: "third matching note"
+    })
+
+    const result = await supertest(app)
+        .get("/api/v1/note/find")
+        .query({
+            title: "hello1",
+            sort: "createdAt",
+            order: "asc",
+            limit: 2,
+            page: 1
+        })
+
+    // Checking HTTP status
+    assert.strictEqual(result.status, 200)
+
+    // Checking pagination: only 2 records should be returned
+    assert.strictEqual(result.body.length, 2)
+
+    // Checking filtering:is every returned note must match the title
+    const checking = result.body.every((note) => note.title === "hello1")
+    assert.strictEqual(checking, true)
+
+    // Checking sorting against the database's expected order
+    const expected = await Note.find({ title: "hello1" })
+        .sort({ createdAt: 1 })
+        .skip(0)
+        .limit(2)
+
+    assert.deepStrictEqual(
+        result.body.map((note) => note._id),
+        expected.map((note) => note._id.toString())
+    )
 })
 afterEach(async () => await Note.deleteMany({})) // clearing db after test testing
 after(async () => await mongoose.disconnect()) // disconnecting test db
